@@ -3,179 +3,219 @@
 <head>
 <meta charset="utf-8">
 <title>Connect+</title>
-<meta name="claude:search" content="Connect+ est une application web mobile pour la RDC. On s’inscrit avec son numéro, on trouve bourses, emplois, commerçants, artisans, une carte GPS, des contacts d’urgence et une communauté. Les annonces peuvent être boostées par Mobile Money et un tableau admin les valide. Style proche de Yango ou Snapchat.">
+<meta name="claude:search" content="Connect+ est une application web mobile pour la RDC avec logo, icônes vectorielles et interface en verre dépoli. On s’inscrit avec son numéro, on trouve bourses, emplois, commerçants, artisans, une carte GPS, des contacts d’urgence et une communauté. Les annonces se boostent par Mobile Money et un espace admin protégé les valide.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--tx:#14161a;--mut:#6b7280;--pri:#ff6a00;--pri2:#fff1e6;--bd:#e5e7eb;--ok:#16a34a;--ko:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#1a1d23;--tx:#f2f3f5;--mut:#9aa0aa;--pri2:#3a2412;--bd:#2a2e36}}
-:root[data-theme="dark"]{--bg:#0f1115;--card:#1a1d23;--tx:#f2f3f5;--mut:#9aa0aa;--pri2:#3a2412;--bd:#2a2e36}
+:root{--bg:#eef0f4;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.82);--gb:rgba(255,255,255,.7);--tx:#14161a;--mut:#5f6673;--pri:#ff6a00;--pri2:rgba(255,106,0,.13);--bd:rgba(0,0,0,.09);--ok:#16a34a;--ko:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0e12;--glass:rgba(32,36,44,.55);--glass2:rgba(26,29,36,.86);--gb:rgba(255,255,255,.1);--tx:#f2f3f5;--mut:#a0a6b1;--bd:rgba(255,255,255,.1)}}
+:root[data-theme="dark"]{--bg:#0c0e12;--glass:rgba(32,36,44,.55);--glass2:rgba(26,29,36,.86);--gb:rgba(255,255,255,.1);--tx:#f2f3f5;--mut:#a0a6b1;--bd:rgba(255,255,255,.1)}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-#app{max-width:520px;margin:0 auto;padding:14px 14px 90px}
-h1{font-size:22px;margin:4px 0 12px}h2{font-size:18px;margin:14px 0 8px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:10px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(520px 420px at 8% 0,rgba(255,106,0,.35),transparent),radial-gradient(520px 460px at 100% 45%,rgba(37,99,235,.26),transparent),radial-gradient(420px 420px at 0 100%,rgba(22,163,74,.22),transparent)}
+#app{max-width:520px;margin:0 auto;padding:14px 14px 100px}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.i.s{width:16px;height:16px}.i.l{width:30px;height:30px}.logo{width:42px;height:42px}.logo.xl{width:84px;height:84px}
+h1{font-size:23px;margin:6px 0 12px}h2{font-size:17px;margin:16px 0 8px}
+.card,.box,nav{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid var(--gb)}
+.card{border-radius:20px;padding:14px;margin-bottom:10px;box-shadow:0 8px 28px rgba(0,0,0,.07)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}.g8{height:8px}
 .mut{color:var(--mut);font-size:14px}.price{font-weight:700;color:var(--pri)}
-.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:600;font-size:15px;background:var(--pri);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
-.btn.alt{background:var(--pri2);color:var(--pri)}.btn.ko{background:var(--ko)}.btn.ok{background:var(--ok)}.btn.w{width:100%;text-align:center}
+.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:600;font-size:15px;background:var(--pri);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;gap:7px;align-items:center;justify-content:center;font-family:inherit}
+.btn.alt{background:var(--pri2);color:var(--pri)}.btn.ko{background:var(--ko)}.btn.ok{background:var(--ok)}.btn.w{width:100%}.btn[disabled]{opacity:.5}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
-.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:7px 14px;white-space:nowrap;cursor:pointer;font-size:14px}
+.chip{border:1px solid var(--gb);background:var(--glass);color:var(--tx);border-radius:20px;padding:7px 14px;white-space:nowrap;cursor:pointer;font-size:14px;font-family:inherit;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
-input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px;margin:4px 0 8px;font-family:inherit}
-.badge{font-size:12px;padding:3px 9px;border-radius:10px;background:var(--pri2);color:var(--pri);font-weight:600}
-.boost{background:#fde68a;color:#7a4b00}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
-nav button{background:none;border:0;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;flex:1;padding:4px}
-nav button span{font-size:22px}nav button.on{color:var(--pri);font-weight:700}
-nav button.mid span{background:var(--pri);color:#fff;border-radius:50%;width:46px;height:46px;display:flex;align-items:center;justify-content:center;margin-top:-22px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:9}
-#modal.on{display:flex}#modal .box{background:var(--bg);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px;max-height:88%;overflow:auto}
-.ops{display:flex;gap:8px;margin-bottom:8px}.op{flex:1;text-align:center;padding:10px 4px;border:2px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);cursor:pointer;font-size:13px;font-weight:600}
-.op.on{border-color:var(--pri);background:var(--pri2)}
-.big{font-size:28px;font-weight:800;color:var(--pri)}
+input,select,textarea{width:100%;padding:12px;border-radius:13px;border:1px solid var(--bd);background:var(--glass2);color:var(--tx);font-size:16px;margin:4px 0 8px;font-family:inherit}
+.sb{position:relative;margin-bottom:8px}.sb .i{position:absolute;left:12px;top:15px;color:var(--mut)}.sb input{padding-left:40px;margin:0}
+.badge{font-size:12px;padding:3px 10px;border-radius:10px;background:var(--pri2);color:var(--pri);font-weight:600;display:inline-flex;gap:4px;align-items:center}
+.badge.b{background:#fde68a;color:#7a4b00}.badge.p{background:rgba(234,179,8,.2);color:#a16207}
+nav{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:500px;margin:0 auto;border-radius:24px;display:flex;justify-content:space-around;padding:6px 4px;z-index:5;box-shadow:0 10px 34px rgba(0,0,0,.15)}
+nav button{background:none;border:0;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;flex:1;padding:4px;font-family:inherit}
+nav button.on{color:var(--pri);font-weight:700}
+nav button.mid .i{background:var(--pri);color:#fff;border-radius:50%;width:48px;height:48px;padding:12px;margin-top:-26px;box-shadow:0 6px 16px rgba(255,106,0,.45)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+#modal.on{display:flex}.box{background:var(--glass2);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:18px;max-height:88%;overflow:auto}
+.ops{display:flex;gap:8px;margin-bottom:8px}.op{flex:1;text-align:center;padding:11px 4px;border:2px solid var(--bd);border-radius:13px;background:var(--glass2);color:var(--tx);cursor:pointer;font-size:13px;font-weight:600;font-family:inherit}
+.op.on{border-color:var(--pri);background:var(--pri2)}.big{font-size:30px;font-weight:800;color:var(--pri)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.tile{cursor:pointer;margin:0}.tile .ic{width:44px;height:44px;border-radius:14px;background:var(--pri2);color:var(--pri);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.stats{display:flex;gap:8px;margin-bottom:10px}.stats .card{flex:1;text-align:center;margin:0;padding:10px}.stats b{font-size:20px;color:var(--pri);display:block}
+.av{width:40px;height:40px;border-radius:50%;background:var(--pri);color:#fff;border:0;font-weight:700;cursor:pointer;font-size:15px}.av.xl{width:64px;height:64px;font-size:24px}
 svg text{fill:var(--tx);font-size:11px}
 </style>
 </head>
 <body>
-<div id="app"></div>
-<nav id="nav"></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a1f"/><stop offset="1" stop-color="#e63e00"/></linearGradient></defs>
+<symbol id="i-logo" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#lg)" stroke="none"/><path d="M29 15a11 11 0 1 0 0 18" stroke="#fff" stroke-width="4"/><path d="M34 20v8M30 24h8" stroke="#fff" stroke-width="3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1 3 3 6 3s6-2 6-3v-4.5"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.5 4 4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></symbol>
+<symbol id="i-gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+</svg>
+<div id="app"></div><nav id="nav"></nav>
 <div id="modal" onclick="if(event.target==this)closeM()"><div class="box" id="mbox"></div></div>
 <script>
-const ADMIN_CODE="CONNECT2026"; /* CHANGEZ CE CODE */
-const BOOST=5, K="connectplus_v1";
-const CATS=["Tous","Bourse","Formation","Stage","Emploi","Concours"];
-const SCATS=["Tous","Plombier","Électricien","Coiffeur","Enseignant","Autre"];
-const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const dig=p=>String(p).replace(/\D/g,"");
-const seed=()=>({user:null,pay:[],contacts:[],
+const ADMIN_HASH="5804a9b6ae6e7210f3e7fef9c244809a7d80b1e85060abc91bcf6cd12b8d37e2";
+const BOOST=5,K="connectplus_v2",CATS=["Tous","Bourse","Formation","Stage","Emploi","Concours"],SCATS=["Tous","Plombier","Électricien","Coiffeur","Enseignant","Autre"];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clean=(s,n=120)=>String(s||"").replace(/[\u0000-\u001f<>]/g,"").trim().slice(0,n);
+const dig=p=>String(p).replace(/\D/g,"").slice(0,13);
+const mask=p=>"+"+p.slice(0,3)+" ••• ••"+p.slice(-3);
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+const I=(n,c="")=>`<svg class="i ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const seed=()=>({user:null,pay:[],contacts:[],sec:{f:0,u:0},
  ads:[
  {id:1,type:"opp",cat:"Bourse",title:"Bourse d’excellence – Master (exemple)",desc:"Exemple d’annonce : remplacez-la par de vraies offres.",city:"Kinshasa",status:"ok",boost:false,owner:"seed",phone:"243000000000"},
  {id:2,type:"opp",cat:"Emploi",title:"Assistant commercial (exemple)",desc:"Exemple d’annonce d’emploi.",city:"Lubumbashi",status:"ok",boost:false,owner:"seed",phone:"243000000000"},
  {id:3,type:"opp",cat:"Formation",title:"Formation en informatique (exemple)",desc:"Exemple de formation.",city:"Goma",status:"ok",boost:false,owner:"seed",phone:"243000000000"},
  {id:4,type:"shop",cat:"Produit",title:"Manioc frais, sac de 25 kg (exemple)",desc:"Livraison possible dans la commune.",price:"20 $",city:"Kinshasa",status:"ok",boost:false,owner:"seed",phone:"243000000000"},
  {id:5,type:"shop",cat:"Produit",title:"Téléphone Android reconditionné (exemple)",desc:"Garantie 1 mois.",price:"85 $",city:"Kinshasa",status:"ok",boost:false,owner:"seed",phone:"243000000000"}],
- pros:[
- {n:"Jean – Plombier",c:"Plombier",dx:.8,dy:-.6,p:"243000000000"},{n:"Patrick – Électricien",c:"Électricien",dx:-1.2,dy:.4,p:"243000000000"},
- {n:"Salon Beauté Plus",c:"Coiffeur",dx:1.6,dy:1.1,p:"243000000000"},{n:"Mme Marie – Répétitrice",c:"Enseignant",dx:-.5,dy:-1.7,p:"243000000000"}],
+ pros:[{n:"Jean – Plombier",c:"Plombier",dx:.8,dy:-.6,p:"243000000000"},{n:"Patrick – Électricien",c:"Électricien",dx:-1.2,dy:.4,p:"243000000000"},{n:"Salon Beauté Plus",c:"Coiffeur",dx:1.6,dy:1.1,p:"243000000000"},{n:"Mme Marie – Répétitrice",c:"Enseignant",dx:-.5,dy:-1.7,p:"243000000000"}],
  posts:[{id:1,name:"Exemple",offer:"Je sais faire du graphisme",need:"Je cherche un développeur web"}]});
-let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
-if(!S||!S.ads)S=seed();
+let S;try{S=JSON.parse(localStorage.getItem(K));if(!S||!Array.isArray(S.ads)||!Array.isArray(S.pay)||!S.sec)throw 0}catch(e){S=seed()}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-let tab="opp",sub="",fo="Tous",fs="Tous",pos=null,posMsg="",adminOK=false,op="Orange Money";
-const $=s=>document.querySelector(s);
-function go(t,s){tab=t;sub=s||"";render();scrollTo(0,0)}
+let tab="home",sub="",fo="Tous",fs="Tous",q="",F=null,pos=null,posMsg="",admUntil=0,op="Orange Money",note="",last=Date.now();
+const $=s=>document.querySelector(s),isAdm=()=>Date.now()<admUntil;
+function go(t,s){tab=t;sub=s||"";q="";F=null;render();scrollTo(0,0)}
 function openM(h){$("#mbox").innerHTML=h;$("#modal").classList.add("on")}
 function closeM(){$("#modal").classList.remove("on")}
+["click","keydown","touchstart"].forEach(e=>addEventListener(e,()=>last=Date.now(),{passive:true}));
+setInterval(()=>{if(S.user&&Date.now()-last>9e5){note="Session fermée après 15 minutes d’inactivité.";logout(true)}},30000);
+function fillL(){const e=$("#lst");if(e&&F)e.innerHTML=F()}
 function render(){
  const nav=$("#nav");
- if(!S.user){nav.style.display="none";$("#app").innerHTML=`<div style="text-align:center;margin-top:40px"><div class="big" style="font-size:42px">Connect+</div><p class="mut">Les besoins de chacun, les solutions autour de vous.</p></div>
- <div class="card"><h2>Inscription / Connexion</h2>
- <label class="mut">Votre nom</label><input id="ln" placeholder="Ex : Grace Mukendi">
- <label class="mut">Numéro de téléphone</label><input id="lp" type="tel" placeholder="+243 8X XXX XXXX">
- <button class="btn w" onclick="login()">Continuer</button><p class="mut" id="le"></p></div>`;return}
+ if(!S.user){nav.style.display="none";$("#app").innerHTML=`<div style="text-align:center;margin-top:36px">${I("logo","logo xl")}<h1 style="font-size:32px;margin:12px 0 4px">Connect+</h1><p class="mut">Les besoins de chacun, les solutions autour de vous.</p></div>
+ <div class="card"><h2 style="margin-top:0">Bienvenue</h2><label class="mut">Votre nom</label><input id="ln" maxlength="40" autocomplete="name" placeholder="Ex : Grace Mukendi">
+ <label class="mut">Numéro de téléphone</label><input id="lp" type="tel" maxlength="20" autocomplete="tel" placeholder="+243 8X XXX XXXX">
+ <button class="btn w" onclick="login()">Continuer ${I("go","s")}</button><p class="mut" id="le">${esc(note)}</p>
+ <p class="mut row" style="gap:6px">${I("lock","s")} Vos informations restent sur votre appareil.</p></div>`;return}
  nav.style.display="flex";
- const T=[["opp","🎓","Opportunités"],["shop","🛍️","Commerce"],["map","📍","Carte","mid"],["srv","🛠️","Services"],["more","☰","Plus"]];
- nav.innerHTML=T.map(t=>`<button class="${t[3]||""} ${tab==t[0]?"on":""}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join("");
- const v={opp:vOpp,shop:vShop,map:vMap,srv:vSrv,more:vMore}[tab]();
- $("#app").innerHTML=`<div class="row sp"><h1>Bonjour, ${esc(S.user.name)} 👋</h1></div>`+v;
-}
-function login(){const n=$("#ln").value.trim(),p=$("#lp").value.trim();
- if(!n||dig(p).length<9){$("#le").textContent="Entrez votre nom et un numéro valide.";return}
- S.user={name:n,phone:dig(p)};save();render()}
-function logout(){S.user=null;adminOK=false;save();render()}
-const chips=(L,cur,fn)=>`<div class="chips">${L.map(c=>`<div class="chip ${c==cur?"on":""}" onclick="${fn}('${c}')">${c}</div>`).join("")}</div>`;
+ const T=[["home","home","Accueil"],["opp","cap","Offres"],["map","pin","Carte","mid"],["shop","bag","Commerce"],["srv","tool","Services"]];
+ nav.innerHTML=T.map(t=>`<button class="${t[3]||""} ${tab==t[0]?"on":""}" onclick="go('${t[0]}')">${I(t[1])}${t[2]}</button>`).join("");
+ const v={home:vHome,opp:vOpp,shop:vShop,map:vMap,srv:vSrv,more:vMore}[tab]();
+ $("#app").innerHTML=`<div class="row sp" style="margin-bottom:6px"><div class="row">${I("logo","logo")}<b style="font-size:20px">Connect+</b></div><button class="av" aria-label="Mon profil" onclick="go('more')">${esc(S.user.name.slice(0,1).toUpperCase())}</button></div>`+v;
+ fillL()}
+function login(){const n=clean($("#ln").value,40),p=dig($("#lp").value);
+ if(n.length<2||p.length<9){$("#le").textContent="Entrez votre nom et un numéro valide (9 à 13 chiffres).";return}
+ S.user={name:n,phone:p};note="";save();last=Date.now();tab="home";render()}
+function logout(auto){S.user=null;admUntil=0;if(!auto)note="";save();render()}
+const chips=(L,cur,fn)=>`<div class="chips">${L.map(c=>`<button class="chip ${c==cur?"on":""}" onclick="${fn}('${c}')">${c}</button>`).join("")}</div>`;
 const setFo=c=>{fo=c;render()},setFs=c=>{fs=c;render()};
+const sbar=ph=>`<div class="sb">${I("search")}<input value="${esc(q)}" maxlength="60" placeholder="${ph}" oninput="q=this.value;fillL()"></div>`;
+const hit=a=>!q||(a.title||"").concat(" ",a.desc||""," ",a.city||""," ",a.n||"").toLowerCase().includes(q.toLowerCase());
+function vHome(){
+ const nb=t=>S.ads.filter(a=>a.type==t&&a.status=="ok").length;
+ const T=[["opp","cap","Opportunités","Bourses, emplois, stages"],["shop","bag","Commerce","Acheter et vendre"],["srv","tool","Services","Artisans près de vous"],["map","pin","Carte","Autour de vous"],["more:sec","shield","Sécurité","Position et urgences"],["more:com","users","Communauté","Compétences"]];
+ const fe=S.ads.filter(a=>a.boost&&a.status=="ok").slice(0,2);
+ return `<div class="card"><div class="mut">Bienvenue sur Connect+</div><h1 style="margin:4px 0">Bonjour, ${esc(S.user.name)}</h1><div class="mut" style="margin-bottom:10px">Que cherchez-vous aujourd’hui ?</div>
+ <div class="sb">${I("search")}<input maxlength="60" placeholder="Rechercher une offre…" onkeydown="if(event.key=='Enter'){const v=this.value;go('opp');q=v;render()}"></div></div>
+ <div class="stats"><div class="card"><b>${nb("opp")}</b><span class="mut">Offres</span></div><div class="card"><b>${nb("shop")}</b><span class="mut">Produits</span></div><div class="card"><b>${S.pros.length}</b><span class="mut">Pros</span></div></div>
+ <div class="grid">${T.map(t=>{const p=t[0].split(":");return `<div class="card tile" onclick="go('${p[0]}','${p[1]||""}')"><div class="ic">${I(t[1],"l")}</div><b>${t[2]}</b><div class="mut">${t[3]}</div></div>`}).join("")}</div>
+ ${fe.length?`<h2>À la une</h2>`+fe.map(adCard).join(""):""}`}
 function adCard(a){
- const mine=a.owner==S.user.phone;
- const msg=encodeURIComponent(`Bonjour, je vous écris via Connect+ à propos de : ${a.title}`);
- return `<div class="card"><div class="row sp"><span class="badge">${esc(a.cat)}</span>${a.boost?'<span class="badge boost">⭐ Sponsorisé</span>':""}</div>
+ const mine=a.owner==S.user.phone,msg=encodeURIComponent("Bonjour, je vous écris via Connect+ à propos de : "+a.title);
+ return `<div class="card"><div class="row sp"><span class="badge">${esc(a.cat)}</span>${a.boost?`<span class="badge b">${I("star","s")} Sponsorisé</span>`:""}</div>
  <h2 style="margin:8px 0 4px">${esc(a.title)}</h2><div class="mut">${esc(a.desc)}</div>
- <div class="row sp" style="margin-top:10px"><span class="mut">📍 ${esc(a.city)}</span>${a.price?`<span class="price">${esc(a.price)}</span>`:""}</div>
- <div class="row" style="margin-top:10px"><a class="btn" href="https://wa.me/${a.phone}?text=${msg}" target="_blank" rel="noopener">${a.type=="shop"?"Commander":"Contacter"}</a>
- ${mine&&!a.boost&&a.status=="ok"?`<button class="btn alt" onclick="payM(${a.id})">🚀 Booster ${BOOST} $</button>`:""}
- ${mine&&a.status=="pending"?'<span class="mut">⏳ En attente de validation</span>':""}</div></div>`}
+ <div class="row sp" style="margin-top:10px"><span class="mut row" style="gap:4px">${I("pin","s")} ${esc(a.city)}</span>${a.price?`<span class="price">${esc(a.price)}</span>`:""}</div>
+ <div class="row" style="margin-top:10px"><a class="btn" href="https://wa.me/${a.phone}?text=${msg}" target="_blank" rel="noopener noreferrer">${I("chat","s")} ${a.type=="shop"?"Commander":"Contacter"}</a>
+ ${mine&&!a.boost&&a.status=="ok"?`<button class="btn alt" onclick="payM(${a.id})">${I("bolt","s")} Booster ${BOOST} $</button>`:""}
+ ${mine&&a.status=="pending"?`<span class="badge p">${I("clock","s")} En attente de validation</span>`:""}</div></div>`}
 function list(type,f){
- let L=S.ads.filter(a=>a.type==type&&(a.status=="ok"||a.owner==S.user.phone)&&(f=="Tous"||a.cat==f));
- L.sort((a,b)=>(b.boost?1:0)-(a.boost?1:0)||b.id-a.id);
- return L.length?L.map(adCard).join(""):'<p class="mut">Aucune annonce pour l’instant.</p>'}
-function vOpp(){return chips(CATS,fo,"setFo")+`<button class="btn w" onclick="postM('opp')">＋ Publier une offre</button><div style="height:10px"></div>`+list("opp",fo)}
-function vShop(){return `<button class="btn w" onclick="postM('shop')">＋ Vendre un produit</button><div style="height:10px"></div>`+list("shop","Tous")}
-function postM(type){
- const o=type=="opp";
- openM(`<h2>${o?"Publier une offre":"Vendre un produit"}</h2>
- ${o?`<select id="pc">${CATS.slice(1).map(c=>`<option>${c}</option>`).join("")}</select>`:""}
- <input id="pt" placeholder="Titre"><textarea id="pd" rows="3" placeholder="Description"></textarea>
- ${o?"":'<input id="pp" placeholder="Prix (ex : 15 $)">'}<input id="pv" placeholder="Ville / commune">
- <p class="mut">Votre annonce sera visible après validation par l’équipe Connect+.</p>
- <button class="btn w" onclick="postAd('${type}')">Envoyer</button>`)}
-function postAd(type){const t=$("#pt").value.trim();if(!t)return;
- S.ads.push({id:Date.now(),type,cat:type=="opp"?$("#pc").value:"Produit",title:t,desc:$("#pd").value.trim(),price:type=="shop"?$("#pp").value.trim():"",city:$("#pv").value.trim()||"RDC",status:"pending",boost:false,owner:S.user.phone,phone:S.user.phone});
+ const L=S.ads.filter(a=>a.type==type&&(a.status=="ok"||a.owner==S.user.phone)&&(f=="Tous"||a.cat==f)&&hit(a)).sort((a,b)=>(b.boost?1:0)-(a.boost?1:0)||b.id-a.id);
+ return `<div class="mut" style="margin-bottom:8px">${L.length} résultat(s)</div>`+(L.map(adCard).join("")||'<p class="mut">Aucune annonce trouvée.</p>')}
+function vOpp(){F=()=>list("opp",fo);return `<h1>Opportunités</h1>`+sbar("Bourse, emploi, stage…")+chips(CATS,fo,"setFo")+`<button class="btn w" onclick="postM('opp')">${I("plus","s")} Publier une offre</button><div class="g8"></div><div id="lst"></div>`}
+function vShop(){F=()=>list("shop","Tous");return `<h1>Commerce</h1>`+sbar("Produit, commerçant, ville…")+`<button class="btn w" onclick="postM('shop')">${I("plus","s")} Vendre un produit</button><div class="g8"></div><div id="lst"></div>`}
+function postM(type){const o=type=="opp";
+ openM(`<h2 style="margin-top:0">${o?"Publier une offre":"Vendre un produit"}</h2>${o?`<select id="pc">${CATS.slice(1).map(c=>`<option>${c}</option>`).join("")}</select>`:""}
+ <input id="pt" maxlength="80" placeholder="Titre"><textarea id="pd" rows="3" maxlength="300" placeholder="Description"></textarea>${o?"":'<input id="pp" maxlength="20" placeholder="Prix (ex : 15 $)">'}<input id="pv" maxlength="40" placeholder="Ville / commune">
+ <p class="mut">Votre annonce sera visible après validation par l’équipe Connect+.</p><p class="mut" id="pe"></p><button class="btn w" onclick="postAd('${type}')">Envoyer</button>`)}
+function postAd(type){const t=clean($("#pt").value,80);if(t.length<3){$("#pe").textContent="Ajoutez un titre (3 caractères minimum).";return}
+ if(S.ads.filter(a=>a.owner==S.user.phone&&a.status=="pending").length>=3){$("#pe").textContent="Limite atteinte : 3 annonces en attente maximum.";return}
+ S.ads.push({id:Date.now(),type,cat:type=="opp"?clean($("#pc").value,20):"Produit",title:t,desc:clean($("#pd").value,300),price:type=="shop"?clean($("#pp").value,20):"",city:clean($("#pv").value,40)||"RDC",status:"pending",boost:false,owner:S.user.phone,phone:S.user.phone});
  save();closeM();render()}
 function payM(id){
- openM(`<h2>Booster l’annonce</h2><p class="mut">Votre annonce passe en tête de liste avec le badge ⭐ Sponsorisé.</p><div class="big">${BOOST} $</div>
- <div class="ops">${["Orange Money","Airtel Money","M-Pesa"].map(o=>`<div class="op ${o==op?"on":""}" onclick="op='${o}';payM(${id})">${o}</div>`).join("")}</div>
- <input id="mn" type="tel" placeholder="Numéro ${op}" value="${S.user.phone}">
- <button class="btn w" id="pb" onclick="doPay(${id})">Payer ${BOOST} $ avec ${op}</button><p class="mut" id="pm"></p>`)}
-function doPay(id){const n=dig($("#mn").value);if(n.length<9){$("#pm").textContent="Numéro invalide.";return}
- $("#pb").disabled=true;$("#pm").textContent="📲 Confirmez le paiement sur votre téléphone (code secret)…";
- setTimeout(()=>{const a=S.ads.find(x=>x.id==id);a.boost=true;
- S.pay.push({id:Date.now(),amt:BOOST,op,phone:n,ad:a.title,user:S.user.name,date:new Date().toLocaleString("fr-FR")});
- save();$("#mbox").innerHTML=`<div style="text-align:center"><div style="font-size:50px">✅</div><h2>Paiement réussi</h2><p class="mut">Votre annonce est maintenant sponsorisée.</p><button class="btn w" onclick="closeM();render()">Terminer</button></div>`},2200)}
-const dist=(a,b)=>Math.hypot(a.dx-b.dx,a.dy-b.dy);
+ openM(`<h2 style="margin-top:0">Booster l’annonce</h2><p class="mut">Votre annonce passe en tête de liste avec le badge Sponsorisé.</p><div class="big">${BOOST} $</div>
+ <div class="ops">${["Orange Money","Airtel Money","M-Pesa"].map(o=>`<button class="op ${o==op?"on":""}" onclick="op='${o}';payM(${id})">${o}</button>`).join("")}</div>
+ <input id="mn" type="tel" maxlength="20" placeholder="Numéro ${op}" value="${S.user.phone}">
+ <button class="btn w" id="pb" onclick="doPay(${id})">Payer ${BOOST} $ avec ${op}</button><p class="mut" id="pm"></p>
+ <p class="mut row" style="gap:6px">${I("lock","s")} Aucun code secret n’est demandé ni enregistré ici.</p>`)}
+function doPay(id){const n=dig($("#mn").value),a=S.ads.find(x=>x.id==id);
+ if(n.length<9){$("#pm").textContent="Numéro invalide.";return}
+ if(!a||a.boost||a.owner!=S.user.phone){closeM();return}
+ $("#pb").disabled=true;$("#pm").textContent="Confirmez le paiement sur votre téléphone…";
+ setTimeout(()=>{a.boost=true;S.pay.push({id:Date.now(),amt:BOOST,op,phone:mask(n),ad:a.title,user:S.user.name,date:new Date().toLocaleString("fr-FR")});save();
+ $("#mbox").innerHTML=`<div style="text-align:center"><div style="color:var(--ok)">${I("check","l")}</div><h2>Paiement réussi</h2><p class="mut">Votre annonce est maintenant sponsorisée.</p><button class="btn w" onclick="closeM();render()">Terminer</button></div>`},2200)}
 function locate(){posMsg="Recherche de votre position…";render();
  if(!navigator.geolocation){posMsg="GPS non disponible sur cet appareil.";render();return}
- navigator.geolocation.getCurrentPosition(p=>{pos={lat:p.coords.latitude,lng:p.coords.longitude};posMsg="";render()},
- ()=>{posMsg="Position refusée ou indisponible. Autorisez la localisation dans votre navigateur.";render()},{enableHighAccuracy:true,timeout:10000})}
+ navigator.geolocation.getCurrentPosition(p=>{pos={lat:p.coords.latitude,lng:p.coords.longitude};posMsg="";render()},()=>{posMsg="Position refusée ou indisponible. Autorisez la localisation dans votre navigateur.";render()},{enableHighAccuracy:true,timeout:10000})}
+const PI={Plombier:"tool",Électricien:"bolt",Coiffeur:"user",Enseignant:"cap",Autre:"user"};
 function vMap(){
  const c=pos||{lat:-4.325,lng:15.322},cx=180,cy=150,k=45;
- const dots=S.pros.map(p=>({...p,lat:c.lat+p.dy/111,lng:c.lng+p.dx/(111*Math.cos(c.lat*Math.PI/180)),d:Math.hypot(p.dx,p.dy)})).sort((a,b)=>a.d-b.d);
- const ic={Plombier:"🔧",Électricien:"💡",Coiffeur:"✂️",Enseignant:"📚",Autre:"👤"};
- const svg=`<svg viewBox="0 0 360 300" width="100%" style="border-radius:16px;background:var(--card);border:1px solid var(--bd)">
- ${[1,2,3].map(r=>`<circle cx="${cx}" cy="${cy}" r="${r*k}" fill="none" stroke="var(--bd)" stroke-dasharray="4 4"/><text x="${cx+r*k-14}" y="${cy-4}">${r} km</text>`).join("")}
- ${dots.map(p=>`<text x="${cx+p.dx*k-9}" y="${cy+p.dy*k+6}" style="font-size:20px">${ic[p.c]||"👤"}</text>`).join("")}
- <circle cx="${cx}" cy="${cy}" r="9" fill="#2563eb" stroke="#fff" stroke-width="3"/><text x="${cx-14}" y="${cy+24}">Vous</text></svg>`;
- return `<div class="card"><div class="row sp"><b>${pos?"📍 Position GPS active":"📍 Position par défaut (Kinshasa)"}</b><button class="btn" onclick="locate()">Ma position</button></div>
- <div class="mut">${esc(posMsg)||"Appuyez sur « Ma position » pour activer le GPS."}</div></div>${svg}
- <h2>Autour de vous</h2>${dots.map(p=>`<div class="card row sp"><div><b>${ic[p.c]||""} ${esc(p.n)}</b><div class="mut">à ${p.d.toFixed(1)} km</div></div>
- <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}">Itinéraire</a></div>`).join("")}
- <p class="mut">Les prestataires affichés sont des exemples de démonstration.</p>`}
-function vSrv(){
- return chips(SCATS,fs,"setFs")+S.pros.filter(p=>fs=="Tous"||p.c==fs).map(p=>`<div class="card"><div class="row sp"><b>${esc(p.n)}</b><span class="badge">${esc(p.c)}</span></div>
- <div class="row" style="margin-top:10px"><a class="btn" href="tel:+${p.p}">📞 Appeler</a><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${p.p}">WhatsApp</a></div></div>`).join("")+
- `<p class="mut">Exemples de démonstration. Les vrais professionnels pourront s’inscrire ensuite.</p>`}
+ const d=S.pros.map(p=>({...p,lat:c.lat+p.dy/111,lng:c.lng+p.dx/(111*Math.cos(c.lat*Math.PI/180)),d:Math.hypot(p.dx,p.dy)})).sort((a,b)=>a.d-b.d);
+ const svg=`<svg viewBox="0 0 360 300" width="100%" class="card" style="padding:0">${[1,2,3].map(r=>`<circle cx="${cx}" cy="${cy}" r="${r*k}" fill="none" stroke="var(--bd)" stroke-dasharray="4 4"/><text x="${cx+r*k-16}" y="${cy-4}">${r} km</text>`).join("")}
+ ${d.map(p=>`<circle cx="${cx+p.dx*k}" cy="${cy+p.dy*k}" r="14" fill="var(--pri)"/><use href="#i-${PI[p.c]||"user"}" x="${cx+p.dx*k-9}" y="${cy+p.dy*k-9}" width="18" height="18" style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"/>`).join("")}
+ <circle cx="${cx}" cy="${cy}" r="18" fill="rgba(37,99,235,.2)"/><circle cx="${cx}" cy="${cy}" r="8" fill="#2563eb" stroke="#fff" stroke-width="3"/><text x="${cx-14}" y="${cy+30}">Vous</text></svg>`;
+ return `<h1>Carte</h1><div class="card"><div class="row sp"><b class="row" style="gap:6px">${I("pin","s")} ${pos?"Position GPS active":"Position par défaut (Kinshasa)"}</b><button class="btn" onclick="locate()">${I("gps","s")} Ma position</button></div>
+ <div class="mut">${esc(posMsg)||"Appuyez sur « Ma position » pour activer le GPS."}</div></div>${svg}<h2>Autour de vous</h2>
+ ${d.map(p=>`<div class="card row sp"><div><b>${esc(p.n)}</b><div class="mut">à ${p.d.toFixed(1)} km</div></div><a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}">Itinéraire ${I("go","s")}</a></div>`).join("")}
+ <p class="mut">Prestataires de démonstration.</p>`}
+function vSrv(){F=()=>{const L=S.pros.filter(p=>(fs=="Tous"||p.c==fs)&&hit(p));return `<div class="mut" style="margin-bottom:8px">${L.length} professionnel(s)</div>`+(L.map(p=>`<div class="card"><div class="row sp"><b>${esc(p.n)}</b><span class="badge">${esc(p.c)}</span></div>
+ <div class="row" style="margin-top:10px"><a class="btn" href="tel:+${p.p}">${I("phone","s")} Appeler</a><a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://wa.me/${p.p}">${I("chat","s")} WhatsApp</a></div></div>`).join("")||'<p class="mut">Aucun professionnel trouvé.</p>')};
+ return `<h1>Services</h1>`+sbar("Plombier, coiffeur, répétiteur…")+chips(SCATS,fs,"setFs")+`<div id="lst"></div><p class="mut">Exemples de démonstration.</p>`}
+const back=()=>`<button class="chip" onclick="go('more')" style="margin-bottom:10px">${I("back","s")} Retour</button>`;
 function vMore(){
  if(sub=="sec")return back()+vSec();if(sub=="com")return back()+vCom();if(sub=="adm")return back()+vAdm();
- const it=(e,t,d,s)=>`<div class="card row sp" style="cursor:pointer" onclick="go('more','${s}')"><div><b>${e} ${t}</b><div class="mut">${d}</div></div><span>›</span></div>`;
- return it("🛡️","Sécurité","Partager ma position, contacts d’urgence","sec")+it("🤝","Communauté","Compétences complémentaires","com")+it("📊","Administration","Valider les annonces, voir les revenus","adm")+
- `<div class="card"><b>${esc(S.user.name)}</b><div class="mut">+${esc(S.user.phone)}</div><div style="height:8px"></div><button class="btn ko" onclick="logout()">Se déconnecter</button></div>`}
-const back=()=>`<button class="chip" onclick="go('more')" style="margin-bottom:10px">‹ Retour</button>`;
+ const it=(e,t,d,s)=>`<div class="card row sp" style="cursor:pointer" onclick="go('more','${s}')"><div class="row" style="gap:12px">${I(e,"l")}<div><b>${t}</b><div class="mut">${d}</div></div></div>${I("go","s")}</div>`;
+ const mine=S.ads.filter(a=>a.owner==S.user.phone);
+ return `<div class="card row" style="gap:14px"><button class="av xl">${esc(S.user.name.slice(0,1).toUpperCase())}</button><div><b style="font-size:18px">${esc(S.user.name)}</b><div class="mut">${mask(S.user.phone)}</div><div class="mut">${mine.length} annonce(s) · ${mine.filter(a=>a.boost).length} boostée(s)</div></div></div>`+
+ it("shield","Sécurité","Position, contacts d’urgence, conseils","sec")+it("users","Communauté","Compétences complémentaires","com")+it("chart","Administration","Accès protégé par code","adm")+
+ `<button class="btn ko w" onclick="logout()">${I("out","s")} Se déconnecter</button>`}
 function vSec(){
- const link=pos?`https://www.google.com/maps?q=${pos.lat},${pos.lng}`:"";
- const msg=encodeURIComponent(`🆘 ${S.user.name} partage sa position via Connect+ : ${link||"(position non activée)"}`);
- return `<h2>Sécurité</h2><div class="card"><p class="mut">${pos?"Position GPS prête à partager.":"Activez d’abord votre position dans l’onglet Carte."}</p>
- <a class="btn w ${pos?"":"alt"}" target="_blank" rel="noopener" href="https://wa.me/?text=${msg}">📤 Partager ma position (WhatsApp)</a><div style="height:8px"></div>
- <button class="btn ko w" onclick="go('map');locate()">Activer ma position</button></div>
- <h2>Contacts d’urgence</h2>${S.contacts.map((c,i)=>`<div class="card row sp"><div><b>${esc(c.n)}</b><div class="mut">+${esc(c.p)}</div></div><div class="row"><a class="btn ok" href="tel:+${c.p}">📞</a><button class="btn alt" onclick="delC(${i})">✕</button></div></div>`).join("")||'<p class="mut">Aucun contact pour l’instant.</p>'}
- <div class="card"><input id="cn" placeholder="Nom (ex : Maman)"><input id="cp" type="tel" placeholder="Numéro"><button class="btn w" onclick="addC()">Ajouter un contact</button></div>`}
-function addC(){const n=$("#cn").value.trim(),p=dig($("#cp").value);if(!n||p.length<9)return;S.contacts.push({n,p});save();render()}
+ const msg=encodeURIComponent(`Alerte : ${S.user.name} partage sa position via Connect+ : `+(pos?`https://www.google.com/maps?q=${pos.lat},${pos.lng}`:"(position non activée)"));
+ return `<h1>Sécurité</h1><div class="card"><p class="mut" style="margin-top:0">${pos?"Position GPS prête à partager.":"Activez d’abord votre position."}</p>
+ <a class="btn w ${pos?"":"alt"}" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${msg}">${I("share","s")} Partager ma position</a><div class="g8"></div><button class="btn alt w" onclick="go('map');locate()">${I("gps","s")} Activer ma position</button></div>
+ <h2>Contacts d’urgence</h2>${S.contacts.map((c,i)=>`<div class="card row sp"><div><b>${esc(c.n)}</b><div class="mut">+${esc(c.p)}</div></div><div class="row"><a class="btn ok" aria-label="Appeler" href="tel:+${c.p}">${I("phone","s")}</a><button class="btn alt" aria-label="Supprimer" onclick="delC(${i})">${I("x","s")}</button></div></div>`).join("")||'<p class="mut">Aucun contact pour l’instant.</p>'}
+ <div class="card"><input id="cn" maxlength="30" placeholder="Nom (ex : Maman)"><input id="cp" type="tel" maxlength="20" placeholder="Numéro"><button class="btn w" onclick="addC()">Ajouter un contact</button></div>
+ <h2>Conseils anti-arnaque</h2><div class="card mut">Ne payez jamais avant d’avoir vu le produit ou le service. Rencontrez-vous dans un lieu public. Ne partagez jamais votre code secret Mobile Money. Signalez toute annonce suspecte à l’équipe.</div>`}
+function addC(){const n=clean($("#cn").value,30),p=dig($("#cp").value);if(!n||p.length<9||S.contacts.length>=10)return;S.contacts.push({n,p});save();render()}
 function delC(i){S.contacts.splice(i,1);save();render()}
-function vCom(){
- return `<h2>Communauté</h2><p class="mut">Dites ce que vous savez faire et ce que vous cherchez.</p>
- <div class="card"><input id="co" placeholder="Je propose… (ex : cours de maths)"><input id="cd" placeholder="Je cherche… (ex : un graphiste)"><button class="btn w" onclick="addP()">Publier</button></div>`+
- S.posts.slice().reverse().map(p=>`<div class="card"><b>${esc(p.name)}</b><div>💡 ${esc(p.offer)}</div><div>🔎 ${esc(p.need)}</div>${p.phone?`<a class="btn alt" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/${p.phone}">Contacter</a>`:""}</div>`).join("")}
-function addP(){const o=$("#co").value.trim(),n=$("#cd").value.trim();if(!o&&!n)return;S.posts.push({id:Date.now(),name:S.user.name,phone:S.user.phone,offer:o||"—",need:n||"—"});save();render()}
+function vCom(){return `<h1>Communauté</h1><p class="mut">Dites ce que vous savez faire et ce que vous cherchez.</p>
+ <div class="card"><input id="co" maxlength="80" placeholder="Je propose… (ex : cours de maths)"><input id="cd" maxlength="80" placeholder="Je cherche… (ex : un graphiste)"><button class="btn w" onclick="addP()">Publier</button></div>`+
+ S.posts.slice().reverse().map(p=>`<div class="card"><b>${esc(p.name)}</b><div class="mut">Propose</div><div>${esc(p.offer)}</div><div class="mut">Cherche</div><div>${esc(p.need)}</div>${p.phone?`<a class="btn alt" style="margin-top:8px" target="_blank" rel="noopener noreferrer" href="https://wa.me/${p.phone}">${I("chat","s")} Contacter</a>`:""}</div>`).join("")}
+function addP(){const o=clean($("#co").value,80),n=clean($("#cd").value,80);if(!o&&!n)return;S.posts.push({id:Date.now(),name:S.user.name,phone:S.user.phone,offer:o||"—",need:n||"—"});save();render()}
 function vAdm(){
- if(!adminOK)return `<h2>Administration</h2><div class="card"><input id="ac" type="password" placeholder="Code admin"><button class="btn w" onclick="chk()">Entrer</button><p class="mut" id="ae"></p></div>`;
+ if(!isAdm()){const w=S.sec.u>Date.now();return `<h1>Administration</h1><div class="card"><input id="ac" type="password" autocomplete="off" placeholder="Code admin" ${w?"disabled":""}><button class="btn w" ${w?"disabled":""} onclick="chk()">${I("lock","s")} Entrer</button><p class="mut" id="ae">${w?"Trop d’essais. Réessayez dans quelques minutes.":(note&&sub=="adm"?esc(note):"")}</p></div>`}
  const tot=S.pay.reduce((s,p)=>s+p.amt,0),pend=S.ads.filter(a=>a.status=="pending");
- return `<h2>Tableau de bord</h2><div class="card row sp"><div><div class="mut">Argent gagné</div><div class="big">${tot} $</div></div><div><div class="mut">Paiements</div><b>${S.pay.length}</b></div><div><div class="mut">Annonces</div><b>${S.ads.length}</b></div></div>
+ return `<h1>Tableau de bord</h1><div class="stats"><div class="card"><b>${tot} $</b><span class="mut">Gagné</span></div><div class="card"><b>${S.pay.length}</b><span class="mut">Paiements</span></div><div class="card"><b>${S.ads.length}</b><span class="mut">Annonces</span></div></div>
  <h2>À valider (${pend.length})</h2>${pend.map(a=>`<div class="card"><b>${esc(a.title)}</b><div class="mut">${esc(a.cat)} · ${esc(a.city)} · +${esc(a.phone)}</div><div class="mut">${esc(a.desc)}</div>
- <div class="row" style="margin-top:8px"><button class="btn ok" onclick="mod(${a.id},1)">Valider</button><button class="btn ko" onclick="mod(${a.id},0)">Refuser</button></div></div>`).join("")||'<p class="mut">Rien à valider.</p>'}
- <h2>Paiements reçus</h2>${S.pay.slice().reverse().map(p=>`<div class="card row sp"><div><b>${esc(p.ad)}</b><div class="mut">${esc(p.user)} · ${esc(p.op)} · ${esc(p.date)}</div></div><span class="price">+${p.amt} $</span></div>`).join("")||'<p class="mut">Aucun paiement.</p>'}`}
-function chk(){if($("#ac").value===ADMIN_CODE){adminOK=true;render()}else $("#ae").textContent="Code incorrect."}
-function mod(id,ok){const i=S.ads.findIndex(a=>a.id==id);if(ok)S.ads[i].status="ok";else S.ads.splice(i,1);save();render()}
+ <div class="row" style="margin-top:8px"><button class="btn ok" onclick="mod(${a.id},1)">${I("check","s")} Valider</button><button class="btn ko" onclick="mod(${a.id},0)">${I("x","s")} Refuser</button></div></div>`).join("")||'<p class="mut">Rien à valider.</p>'}
+ <h2>Paiements reçus</h2>${S.pay.slice().reverse().map(p=>`<div class="card row sp"><div><b>${esc(p.ad)}</b><div class="mut">${esc(p.user)} · ${esc(p.op)} · ${esc(p.phone)}</div><div class="mut">${esc(p.date)}</div></div><span class="price">+${p.amt} $</span></div>`).join("")||'<p class="mut">Aucun paiement.</p>'}
+ <button class="btn alt w" onclick="admUntil=0;render()">${I("lock","s")} Verrouiller</button>`}
+async function chk(){const now=Date.now();if(S.sec.u>now){render();return}
+ let ok=false;try{ok=(await sha($("#ac").value))===ADMIN_HASH}catch(e){}
+ if(ok){admUntil=now+6e5;S.sec.f=0;note="";save();render();return}
+ S.sec.f++;if(S.sec.f>=5){S.sec.u=now+3e5;S.sec.f=0}save();note="Code incorrect.";render();note=""}
+function mod(id,ok){if(!isAdm())return render();const i=S.ads.findIndex(a=>a.id==id);if(i<0)return;if(ok)S.ads[i].status="ok";else S.ads.splice(i,1);save();render()}
 render();
 </script>
 </body>
 </html>
-
-   
